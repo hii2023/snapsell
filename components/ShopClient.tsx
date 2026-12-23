@@ -9,6 +9,7 @@ import { T } from "@/lib/db";
 import { useBackClose } from "@/lib/use-back";
 import { rupees, categoryOptions, PICKUP_ADDRESS, SIZE_OPTIONS, GENDERS } from "@/lib/constants";
 import { BagIcon, CheckIcon } from "./icons";
+import ShareButton from "./ShareButton";
 import type { CartLine, ExtraCategory, ShopProduct } from "@/lib/types";
 import { SHOP_PRODUCT_COLUMNS } from "@/lib/types";
 
@@ -859,6 +860,7 @@ export default function ShopClient({
             );
           return (
             <div key={p.id} className="card reveal-card overflow-hidden">
+              <div className="relative">
               <Wrap className="block">
                 <div className="relative aspect-[4/5] bg-neutral-100">
                   {p.image_url ? (
@@ -888,6 +890,8 @@ export default function ShopClient({
                   )}
                 </div>
               </Wrap>
+              {p.code && <ShareButton code={p.code} title={p.name} compact />}
+              </div>
               <div className="p-2 sm:p-2.5">
                 <Wrap className="block hover:text-emerald-700">
                   <p className="line-clamp-1 text-[13px] font-medium leading-tight">{p.name}</p>

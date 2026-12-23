@@ -171,7 +171,7 @@ export default async function ProductPage({
           <ProductGallery images={p.images?.length ? p.images : p.image_url ? [p.image_url] : []} name={p.name} />
           <div className="mt-4 flex items-start justify-between gap-3">
             <h1 className="min-w-0 break-words text-2xl font-semibold">{p.name}</h1>
-            <ShareButton url={`${STORE_URL}/p/${encodeURIComponent(p.code)}`} title={p.name} />
+            <ShareButton code={p.code} title={p.name} />
           </div>
           <p className="mt-1 text-neutral-500">
             {[p.size, p.color, p.subcategory].filter(Boolean).join(" · ")}

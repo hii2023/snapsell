@@ -6,6 +6,7 @@ import Image from "next/image";
 import { rupees, categoryLabel } from "@/lib/constants";
 import type { Product, CartLine, ExtraCategory } from "@/lib/types";
 import { BagIcon } from "./icons";
+import ShareButton from "./ShareButton";
 
 const CART_KEY = "ir_cart";
 
@@ -96,6 +97,7 @@ export default function RelatedProducts({
               key={r.id}
               className="card overflow-hidden transition-shadow hover:shadow-md"
             >
+              <div className="relative">
               <Link href={`/p/${r.code}`} className="block">
                 <div className="relative aspect-[4/5] bg-neutral-100">
                   {r.image_url ? (
@@ -118,6 +120,10 @@ export default function RelatedProducts({
                     </span>
                   )}
                 </div>
+              </Link>
+              {r.code && <ShareButton code={r.code} title={r.name} compact />}
+              </div>
+              <Link href={`/p/${r.code}`} className="block">
                 <div className="p-2 sm:p-2.5">
                   <p className="line-clamp-1 text-[13px] font-medium leading-tight">
                     {r.name}
