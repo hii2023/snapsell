@@ -75,7 +75,7 @@ export async function generateMetadata({
   const { code } = await params;
   const p = await getProduct(code);
   if (!p) return { title: { absolute: STORE_NAME }, robots: { index: false, follow: true } };
-  const desc = `${p.code} · ${p.giveaway ? "Give away (Free)" : rupees(p.price)} · ${categoryLabel(p.category)}`;
+  const desc = `${p.giveaway ? "Give away (Free)" : rupees(p.price)} · ${categoryLabel(p.category)}`;
   // What WhatsApp, Instagram etc. show on the card when the link is shared.
   const shareTitle = `${p.name} - ${p.giveaway ? "Free" : rupees(p.price)}`;
   const images = p.image_url ? [{ url: p.image_url, alt: p.name }] : [];
@@ -157,7 +157,8 @@ export default async function ProductPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
         />
       )}
-      <ProductTopBar code={p?.code} />
+      {/* Product codes are for staff only; shoppers never see them. */}
+      <ProductTopBar code={seller ? p?.code : undefined} />
 
       {!p ? (
         <div className="mx-auto max-w-md px-4 py-24 text-center text-neutral-500">

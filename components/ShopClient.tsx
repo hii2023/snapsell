@@ -883,11 +883,6 @@ export default function ShopClient({
                       FREE
                     </span>
                   )}
-                  {p.code && (
-                    <span className="absolute right-1.5 top-1.5 rounded bg-white/85 px-1 py-0.5 font-mono text-[9px] font-medium text-neutral-600 backdrop-blur-sm">
-                      {p.code}
-                    </span>
-                  )}
                 </div>
               </Wrap>
               {p.code && <ShareButton code={p.code} title={p.name} compact />}
@@ -987,7 +982,7 @@ export default function ShopClient({
                       <div className="min-w-0 flex-1">
                         <p className="line-clamp-1 text-[13px] font-medium leading-tight text-ink">{l.name}</p>
                         <p className="mt-0.5 text-[11px] text-neutral-500">
-                          {[l.size, l.code].filter(Boolean).join(" · ") || " "}
+                          {l.size || " "}
                         </p>
                         <div className="mt-1.5 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
@@ -1561,7 +1556,6 @@ function BookingConfirm({
               {/* Product details */}
               <div className="flex-1">
                 <p className="text-sm font-medium text-brand underline">{l.qty}x {l.name}{l.size ? ` (${l.size})` : ""}</p>
-                {l.code && <p className="text-xs text-neutral-500 mt-0.5">ID: {l.code}</p>}
                 <p className="mt-1 text-sm font-semibold text-ink">₹{l.price * l.qty}</p>
               </div>
             </Link>

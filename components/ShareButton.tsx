@@ -53,7 +53,7 @@ export default function ShareButton({
       aria-label={compact ? `Share ${title}` : undefined}
       className={
         compact
-          ? "absolute bottom-1.5 left-1.5 flex h-9 min-w-9 items-center justify-center gap-1 rounded-full bg-white/90 px-2 text-[11px] font-medium text-neutral-700 shadow-sm backdrop-blur-sm hover:bg-white active:scale-95"
+          ? "absolute right-1.5 top-1.5 flex h-9 min-w-9 items-center justify-center gap-1 rounded-full bg-white/90 px-2 text-[11px] font-medium text-neutral-700 shadow-sm backdrop-blur-sm hover:bg-white active:scale-95"
           : "flex shrink-0 items-center gap-1.5 rounded-full border border-neutral-300 px-3.5 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50 active:scale-95"
       }
     >

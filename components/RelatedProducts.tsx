@@ -114,11 +114,6 @@ export default function RelatedProducts({
                       FREE
                     </span>
                   )}
-                  {r.code && (
-                    <span className="absolute right-1.5 top-1.5 rounded bg-white/85 px-1 py-0.5 font-mono text-[9px] font-medium text-neutral-600 backdrop-blur-sm">
-                      {r.code}
-                    </span>
-                  )}
                 </div>
               </Link>
               {r.code && <ShareButton code={r.code} title={r.name} compact />}
