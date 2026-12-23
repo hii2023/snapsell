@@ -11,6 +11,7 @@ import ProductTopBar from "@/components/ProductTopBar";
 import ProductGallery from "@/components/ProductGallery";
 import RelatedProducts from "@/components/RelatedProducts";
 import { Footer } from "@/components/Footer";
+import ShareButton from "@/components/ShareButton";
 import SellerBar from "@/components/SellerBar";
 import { STORE_NAME, STORE_URL } from "@/lib/seo";
 
@@ -75,15 +76,22 @@ export async function generateMetadata({
   const p = await getProduct(code);
   if (!p) return { title: { absolute: STORE_NAME }, robots: { index: false, follow: true } };
   const desc = `${p.code} · ${p.giveaway ? "Give away (Free)" : rupees(p.price)} · ${categoryLabel(p.category)}`;
+  // What WhatsApp, Instagram etc. show on the card when the link is shared.
+  const shareTitle = `${p.name} - ${p.giveaway ? "Free" : rupees(p.price)}`;
+  const images = p.image_url ? [{ url: p.image_url, alt: p.name }] : [];
   return {
     title: { absolute: `${p.name} · ${STORE_NAME}` },
     description: desc,
     alternates: { canonical: `/p/${encodeURIComponent(p.code)}` },
     openGraph: {
-      title: `${p.name} - ${rupees(p.price)}`,
+      type: "website",
+      siteName: STORE_NAME,
+      url: `/p/${encodeURIComponent(p.code)}`,
+      title: shareTitle,
       description: desc,
-      images: p.image_url ? [{ url: p.image_url }] : [],
+      images,
     },
+    twitter: { card: "summary_large_image", title: shareTitle, description: desc, images },
   };
 }
 
@@ -161,7 +169,10 @@ export default async function ProductPage({
       ) : (
         <div className="mx-auto max-w-2xl px-4 py-6">
           <ProductGallery images={p.images?.length ? p.images : p.image_url ? [p.image_url] : []} name={p.name} />
-          <h1 className="mt-4 text-2xl font-semibold">{p.name}</h1>
+          <div className="mt-4 flex items-start justify-between gap-3">
+            <h1 className="min-w-0 break-words text-2xl font-semibold">{p.name}</h1>
+            <ShareButton url={`${STORE_URL}/p/${encodeURIComponent(p.code)}`} title={p.name} />
+          </div>
           <p className="mt-1 text-neutral-500">
             {[p.size, p.color, p.subcategory].filter(Boolean).join(" · ")}
             {p.size || p.color || p.subcategory ? " · " : ""}
