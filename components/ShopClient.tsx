@@ -690,7 +690,9 @@ export default function ShopClient({
         </aside>
 
         {/* Centre column: the products */}
-        <div className="min-w-0 lg:flex-1">
+        {/* With no cart panel, keep a gutter on the right so the floating call and
+            WhatsApp buttons never cover the last column's Add or Share. */}
+        <div className={`min-w-0 lg:flex-1 ${count === 0 ? "lg:pr-16" : ""}`}>
       {(categoriesPresent.length > 1 || hasGiveaway) && (
         <div className="mb-3 -mx-4 flex gap-2 overflow-x-auto no-scrollbar px-4 pb-1 lg:hidden">
           <button
@@ -946,88 +948,81 @@ export default function ShopClient({
         {/* End centre column */}
 
         {/* Desktop only: the cart sits beside the products instead of covering
-            them with a bar, and there is room to show what is actually in it. */}
+            them with a bar, and there is room to show what is actually in it.
+            Hidden until something is added, so the products get the full width. */}
+        {count > 0 && (
         <aside className="hidden lg:sticky lg:top-[133px] lg:block lg:max-h-[calc(100vh-149px)] lg:w-72 lg:shrink-0 lg:overflow-y-auto lg:pb-2 xl:w-80">
           <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
             <div className="flex items-baseline justify-between">
               <h2 className="text-sm font-semibold text-ink">Your cart</h2>
-              {count > 0 && (
-                <button
-                  onClick={() => setCart([])}
-                  className="text-xs text-neutral-500 underline-offset-2 hover:text-neutral-800 hover:underline"
-                >
-                  Clear
-                </button>
-              )}
+              <button
+                onClick={() => setCart([])}
+                className="text-xs text-neutral-500 underline-offset-2 hover:text-neutral-800 hover:underline"
+              >
+                Clear
+              </button>
             </div>
 
-            {count === 0 ? (
-              <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-                Nothing booked yet. Tap Add on anything you like and it will show up here.
-              </p>
-            ) : (
-              <>
-                <ul className="mt-3 max-h-[46vh] space-y-3 overflow-y-auto pr-1">
-                  {cart.map((l) => (
-                    <li key={l.product_id} className="flex gap-2.5">
-                      <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
-                        {l.image_url ? (
-                          <Image src={l.image_url} alt={l.name} fill sizes="52px" className="object-cover" />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-neutral-300">
-                            <BagIcon className="h-5 w-5" />
-                          </div>
-                        )}
+            <ul className="mt-3 max-h-[46vh] space-y-3 overflow-y-auto pr-1">
+              {cart.map((l) => (
+                <li key={l.product_id} className="flex gap-2.5">
+                  <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
+                    {l.image_url ? (
+                      <Image src={l.image_url} alt={l.name} fill sizes="52px" className="object-cover" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-neutral-300">
+                        <BagIcon className="h-5 w-5" />
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="line-clamp-1 text-[13px] font-medium leading-tight text-ink">{l.name}</p>
-                        <p className="mt-0.5 text-[11px] text-neutral-500">
-                          {l.size || " "}
-                        </p>
-                        <div className="mt-1.5 flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              className="flex h-6 w-6 items-center justify-center rounded-full border border-neutral-300 text-sm leading-none hover:bg-neutral-50 active:scale-95"
-                              onClick={() => setQty(l.product_id, l.qty - 1)}
-                              aria-label={`Reduce quantity of ${l.name}`}
-                            >
-                              −
-                            </button>
-                            <span className="min-w-4 text-center text-xs font-semibold tabular-nums">
-                              {l.qty}
-                            </span>
-                            <button
-                              className="flex h-6 w-6 items-center justify-center rounded-full border border-neutral-300 text-sm leading-none hover:bg-neutral-50 active:scale-95 disabled:opacity-40"
-                              disabled={l.qty >= l.stock}
-                              onClick={() => setQty(l.product_id, l.qty + 1)}
-                              aria-label={`Increase quantity of ${l.name}`}
-                            >
-                              +
-                            </button>
-                          </div>
-                          <span className="shrink-0 text-[13px] font-semibold text-ink">
-                            {l.price === 0 ? "Free" : rupees(l.price * l.qty)}
-                          </span>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-3 border-t border-neutral-100 pt-3">
-                  <FreeDeliveryNudge total={total} threshold={c.freeAbove} />
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-sm text-neutral-500">{count} item(s)</span>
-                    <span className="text-lg font-semibold text-ink">{rupees(total)}</span>
+                    )}
                   </div>
-                  <button className="btn-primary mt-3 w-full" onClick={() => setStep("checkout")}>
-                    Checkout
-                  </button>
-                </div>
-              </>
-            )}
+                  <div className="min-w-0 flex-1">
+                    <p className="line-clamp-1 text-[13px] font-medium leading-tight text-ink">{l.name}</p>
+                    <p className="mt-0.5 text-[11px] text-neutral-500">
+                      {l.size || " "}
+                    </p>
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          className="flex h-6 w-6 items-center justify-center rounded-full border border-neutral-300 text-sm leading-none hover:bg-neutral-50 active:scale-95"
+                          onClick={() => setQty(l.product_id, l.qty - 1)}
+                          aria-label={`Reduce quantity of ${l.name}`}
+                        >
+                          −
+                        </button>
+                        <span className="min-w-4 text-center text-xs font-semibold tabular-nums">
+                          {l.qty}
+                        </span>
+                        <button
+                          className="flex h-6 w-6 items-center justify-center rounded-full border border-neutral-300 text-sm leading-none hover:bg-neutral-50 active:scale-95 disabled:opacity-40"
+                          disabled={l.qty >= l.stock}
+                          onClick={() => setQty(l.product_id, l.qty + 1)}
+                          aria-label={`Increase quantity of ${l.name}`}
+                        >
+                          +
+                        </button>
+                      </div>
+                      <span className="shrink-0 text-[13px] font-semibold text-ink">
+                        {l.price === 0 ? "Free" : rupees(l.price * l.qty)}
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-3 border-t border-neutral-100 pt-3">
+              <FreeDeliveryNudge total={total} threshold={c.freeAbove} />
+              <div className="flex items-baseline justify-between">
+                <span className="text-sm text-neutral-500">{count} item(s)</span>
+                <span className="text-lg font-semibold text-ink">{rupees(total)}</span>
+              </div>
+              <button className="btn-primary mt-3 w-full" onClick={() => setStep("checkout")}>
+                Checkout
+              </button>
+            </div>
           </div>
         </aside>
+        )}
       </div>
       {/* End 3-column shell */}
 
