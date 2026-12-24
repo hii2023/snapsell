@@ -576,64 +576,46 @@ export default function ShopClient({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 pb-28 lg:max-w-[1400px] lg:pb-8 xl:max-w-[1700px] 2xl:max-w-none 2xl:px-10">
-      <div className="lg:flex lg:items-start lg:gap-6">
-        {/* Desktop only: filters live in a quiet left rail so the grid gets the
-            middle of the screen and the cart gets the right. Phones keep the
-            original scrolling chip rows below. */}
-        <aside className="hidden lg:sticky lg:top-[133px] lg:block lg:max-h-[calc(100vh-149px)] lg:w-48 lg:shrink-0 lg:space-y-3 lg:overflow-y-auto lg:pb-2 xl:w-52">
-          <nav className="rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm">
-            <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
-              Category
-            </p>
-            <button onClick={() => setCatFilter("all")} className={sideItem(catFilter === "all")}>
-              All
+      {/* Categories: one horizontal row. Phones scroll it, desktop wraps it. */}
+      {(categoriesPresent.length > 1 || hasGiveaway) && (
+        <div className="mb-3 -mx-4 flex gap-2 overflow-x-auto no-scrollbar px-4 pb-1 lg:mx-0 lg:mb-5 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0">
+          <button
+            onClick={() => setCatFilter("all")}
+            className={`chip shrink-0 ${catFilter === "all" ? "chip-on" : "chip-off"}`}
+          >
+            All
+          </button>
+          {hasGiveaway && (
+            <button
+              onClick={() => setCatFilter("giveaway")}
+              className={`chip shrink-0 ${
+                catFilter === "giveaway"
+                  ? "border-emerald-600 bg-emerald-600 text-white"
+                  : "border-emerald-300 bg-white text-emerald-700"
+              }`}
+            >
+              Give away
             </button>
-            {hasGiveaway && (
-              <button
-                onClick={() => setCatFilter("giveaway")}
-                className={`w-full rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors ${
-                  catFilter === "giveaway"
-                    ? "bg-emerald-600 font-semibold text-white"
-                    : "text-emerald-700 hover:bg-emerald-50"
-                }`}
-              >
-                Give away
-              </button>
-            )}
-            {categoriesPresent.map((c) => (
-              <button
-                key={c.id}
-                onClick={() => setCatFilter(c.id)}
-                className={sideItem(catFilter === c.id)}
-              >
-                {c.label}
-              </button>
-            ))}
-          </nav>
-
-          {subcatList.length > 0 && (
-            <nav className="rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm">
-              <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
-                Type
-              </p>
-              <button
-                onClick={() => setSubcatFilter("all")}
-                className={sideItem(subcatFilter === "all")}
-              >
-                All
-              </button>
-              {subcatList.map((sc) => (
-                <button
-                  key={sc}
-                  onClick={() => setSubcatFilter(sc)}
-                  className={sideItem(subcatFilter === sc)}
-                >
-                  {sc}
-                </button>
-              ))}
-            </nav>
           )}
+          {categoriesPresent.map((c) => (
+            <button
+              key={c.id}
+              onClick={() => setCatFilter(c.id)}
+              className={`chip shrink-0 ${catFilter === c.id ? "chip-on" : "chip-off"}`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      )}
 
+      <div className="lg:flex lg:items-start lg:gap-6">
+        {/* Desktop only: gender, size and type live in a quiet left rail so the
+            grid gets the middle of the screen and the cart gets the right. It is
+            left out for categories that have none of these. Phones use the chip
+            rows below. */}
+        {(genderList.length > 0 || showSize || subcatList.length > 0) && (
+        <aside className="hidden lg:sticky lg:top-[133px] lg:block lg:max-h-[calc(100vh-149px)] lg:w-48 lg:shrink-0 lg:space-y-3 lg:overflow-y-auto lg:pb-2 xl:w-52">
           {(genderList.length > 0 || showSize) && (
             <div className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm">
               {genderList.length > 0 && (
@@ -687,69 +669,41 @@ export default function ShopClient({
               )}
             </div>
           )}
+
+          {subcatList.length > 0 && (
+            <nav className="rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm">
+              <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
+                Type
+              </p>
+              <button
+                onClick={() => setSubcatFilter("all")}
+                className={sideItem(subcatFilter === "all")}
+              >
+                All
+              </button>
+              {subcatList.map((sc) => (
+                <button
+                  key={sc}
+                  onClick={() => setSubcatFilter(sc)}
+                  className={sideItem(subcatFilter === sc)}
+                >
+                  {sc}
+                </button>
+              ))}
+            </nav>
+          )}
+
         </aside>
+        )}
 
         {/* Centre column: the products */}
         {/* With no cart panel, keep a gutter on the right so the floating call and
             WhatsApp buttons never cover the last column's Add or Share. */}
         <div className={`min-w-0 lg:flex-1 ${count === 0 ? "lg:pr-16" : ""}`}>
-      {(categoriesPresent.length > 1 || hasGiveaway) && (
-        <div className="mb-3 -mx-4 flex gap-2 overflow-x-auto no-scrollbar px-4 pb-1 lg:hidden">
-          <button
-            onClick={() => setCatFilter("all")}
-            className={`chip shrink-0 ${catFilter === "all" ? "chip-on" : "chip-off"}`}
-          >
-            All
-          </button>
-          {hasGiveaway && (
-            <button
-              onClick={() => setCatFilter("giveaway")}
-              className={`chip shrink-0 ${
-                catFilter === "giveaway"
-                  ? "border-emerald-600 bg-emerald-600 text-white"
-                  : "border-emerald-300 bg-white text-emerald-700"
-              }`}
-            >
-              Give away
-            </button>
-          )}
-          {categoriesPresent.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setCatFilter(c.id)}
-              className={`chip shrink-0 ${catFilter === c.id ? "chip-on" : "chip-off"}`}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-      )}
-
       {catFilter === "giveaway" && (
         <p className="mb-4 rounded-xl bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-800">
           These items are free. Transportation should be arranged by the buyer.
         </p>
-      )}
-
-      {/* Sub-category chips (phones; desktop uses the left rail) */}
-      {subcatList.length > 0 && (
-        <div className="mb-3 -mx-4 flex gap-2 overflow-x-auto no-scrollbar px-4 pb-1 lg:hidden">
-          <button
-            onClick={() => setSubcatFilter("all")}
-            className={`chip shrink-0 text-xs ${subcatFilter === "all" ? "chip-on" : "chip-off"}`}
-          >
-            All
-          </button>
-          {subcatList.map((sc) => (
-            <button
-              key={sc}
-              onClick={() => setSubcatFilter(sc)}
-              className={`chip shrink-0 text-xs ${subcatFilter === sc ? "chip-on" : "chip-off"}`}
-            >
-              {sc}
-            </button>
-          ))}
-        </div>
       )}
 
       {/* Clothing filters — Gender first, Size beneath, grouped in one card so
@@ -795,6 +749,27 @@ export default function ShopClient({
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Sub-category chips (phones; desktop uses the left rail) */}
+      {subcatList.length > 0 && (
+        <div className="mb-3 -mx-4 flex gap-2 overflow-x-auto no-scrollbar px-4 pb-1 lg:hidden">
+          <button
+            onClick={() => setSubcatFilter("all")}
+            className={`chip shrink-0 text-xs ${subcatFilter === "all" ? "chip-on" : "chip-off"}`}
+          >
+            All
+          </button>
+          {subcatList.map((sc) => (
+            <button
+              key={sc}
+              onClick={() => setSubcatFilter(sc)}
+              className={`chip shrink-0 text-xs ${subcatFilter === sc ? "chip-on" : "chip-off"}`}
+            >
+              {sc}
+            </button>
+          ))}
         </div>
       )}
 
